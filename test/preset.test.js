@@ -33,8 +33,15 @@ test('a consumer can load the preset with its lint rules and file overrides', as
         return (value as { text: string }).text;
       }
     `,
+    'chained.ts': `
+      export const read = (value: string) => value as unknown as { text: string };
+    `,
     'compile.ts': "export const count: number = 'one';",
     'eval.js': 'eval("1 + 2");',
+    'focused.test.js': `
+      import { test } from 'vitest';
+      test.only('focused', () => {});
+    `,
     'globals.js': 'export const location = window.location.href + process.cwd();',
     'method.test.ts': detachedMethod,
     'method.ts': detachedMethod,
@@ -113,8 +120,10 @@ test('a consumer can load the preset with its lint rules and file overrides', as
   );
   expect(findings.sort()).toEqual([
     'assertion.ts typescript(no-unsafe-type-assertion) error',
+    'chained.ts typescript(no-unsafe-type-assertion) error',
     'compile.ts typescript(TS2322) error',
     'eval.js eslint(no-eval) error',
+    'focused.test.js vitest(no-focused-tests) error',
     'method.ts typescript(unbound-method) error',
     'nullish.ts eslint(eqeqeq) error',
     'promises.ts typescript(no-floating-promises) error',
