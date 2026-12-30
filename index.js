@@ -4,6 +4,14 @@
 
 import nkzw from '@nkzw/oxlint-config';
 
+// JS plugins slow down linting and use extra memory, so keep only the built-in rules.
+const { jsPlugins, rules: nkzwRules, ...nkzwConfig } = nkzw;
+const builtInRules = Object.fromEntries(
+  Object.entries(nkzwRules).filter(
+    ([rule]) => !jsPlugins.some(({ name }) => rule.startsWith(`${name}/`)),
+  ),
+);
+
 const typeScriptFiles = ['**/*.{ts,tsx,mts,cts}'];
 const typeScriptTests = [
   '**/*.{test,spec,integration,e2e}.{ts,tsx,mts,cts}',
@@ -12,10 +20,10 @@ const typeScriptTests = [
 
 /** @satisfies {import('oxlint').OxlintConfig} */
 const config = {
-  ...nkzw,
+  ...nkzwConfig,
   ignorePatterns: ['**/node_modules/**'],
   overrides: [
-    ...(nkzw.overrides ?? []),
+    ...(nkzwConfig.overrides ?? []),
     {
       files: typeScriptFiles,
       rules: {
@@ -47,18 +55,14 @@ const config = {
     },
   ],
   rules: {
-    ...nkzw.rules,
+    ...builtInRules,
 
     eqeqeq: 'error',
     'import/no-duplicates': ['error', { considerQueryString: true }],
     'import/no-self-import': 'error',
     'no-console': 'off',
     'no-eval': 'error',
-    'no-only-tests/no-only-tests': 'off',
     'promise/no-new-statics': 'error',
-    'quality/no-chained-type-assertions': 'off',
-    'quality/no-known-value-widening': 'off',
-    'quality/no-object-parameters': 'off',
     'typescript/no-useless-empty-export': 'error',
     'typescript/unbound-method': 'error',
     'unicorn/prefer-top-level-await': 'off',

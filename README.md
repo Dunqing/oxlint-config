@@ -2,7 +2,8 @@
 
 Shared Oxlint config for JavaScript and TypeScript projects. It builds on
 [@nkzw/oxlint-config](https://github.com/nkzw-tech/oxlint-config) and adds
-rules for type safety, promise handling, and type-only imports.
+rules for type safety, promise handling, and type-only imports. It leaves out
+that config's JS plugin rules, so only built-in Oxlint rules run.
 
 ## Usage
 
