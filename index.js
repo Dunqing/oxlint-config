@@ -49,6 +49,7 @@ const config = {
   rules: {
     ...nkzw.rules,
 
+    '@typescript-eslint/no-import-type-side-effects': 'off',
     eqeqeq: 'error',
     'import/no-duplicates': ['error', { considerQueryString: true }],
     'import/no-self-import': 'error',
@@ -59,6 +60,7 @@ const config = {
     'quality/no-chained-type-assertions': 'off',
     'quality/no-known-value-widening': 'off',
     'quality/no-object-parameters': 'off',
+    'quality/no-widen-then-assert': 'off',
     'typescript/no-useless-empty-export': 'error',
     'typescript/unbound-method': 'error',
     'unicorn/prefer-top-level-await': 'off',

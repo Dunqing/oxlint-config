@@ -96,6 +96,17 @@ test('a consumer can load the preset with its lint rules and file overrides', as
       compilerOptions: { noEmit: true, strict: true, types: [] },
       include: ['*.ts', 'server/src/*.tsx'],
     }),
+    'type-import.ts': `
+      import { type User } from './user';
+      export const getName = (user: User) => user.name;
+    `,
+    'user.ts': 'export interface User { name: string }',
+    'widened.ts': `
+      export function read(value: string) {
+        const widened: unknown = value;
+        return widened as { text: string };
+      }
+    `,
   };
   await Promise.all(
     Object.entries(fixtures).map(([name, source]) => writeFile(join(project, name), source)),
@@ -132,5 +143,7 @@ test('a consumer can load the preset with its lint rules and file overrides', as
     'self.ts import(no-self-import) error',
     'throw.js eslint(no-throw-literal) error',
     'throw.ts typescript(only-throw-error) error',
+    'type-import.ts import(consistent-type-specifier-style) error',
+    'widened.ts typescript(no-unsafe-type-assertion) error',
   ]);
 });
